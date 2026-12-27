@@ -252,3 +252,13 @@ This project is strictly for **educational, engineering portfolio, and research 
 ## License
 
 Released under the [MIT License](LICENSE).
+
+---
+
+## Author
+**Harsh Trivedi**  
+**MBA (Computer Management) | Data & Business Analytics & Financial Markets**
+
+**Certifications:** NISM Research Analyst (Series XV) · NISM Equity Derivatives (Series VIII)
+
+**GitHub:** [github.com/harsh-1817](https://github.com/harsh-1817) · **LinkedIn:** [harsh-trivedi-679657149](https://www.linkedin.com/in/harsh-trivedi-679657149/) · **Email:** [harshshivamtrivedi@gmail.com](mailto:harshshivamtrivedi@gmail.com)
