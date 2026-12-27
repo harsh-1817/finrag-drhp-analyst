@@ -1,0 +1,45 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local data, PDFs, generated chunks, and vector databases (never commit!)
+*.pdf
+chunks.json
+chunks_v2.json
+chunks*.json
+vector_db/
+vector_db_v2/
+vector_db*/
+deal_snapshot.json
+deal_snapshot.csv
+data/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
+
+# Original v1 scratch scripts (kept locally untouched, excluded from clean repo)
+read_pdf.py
+chunk_pdf.py
+build_index.py
+retrieve.py
+ask.py
+test_embedding.py
+test_llm.py

@@ -1,0 +1,266 @@
+{
+  "run_name": "v2_hybrid_bm25_pymupdf",
+  "config": {
+    "parser": "PyMuPDF + pymupdf4llm cover tables + cross-page overlap",
+    "retrieval": "Hybrid BM25 + Dense RRF (top_k=5)",
+    "embed_model": "nomic-embed-text",
+    "llm_model": "qwen2.5:3b",
+    "prompt": "/api/chat system+user + deterministic unit hints"
+  },
+  "summary": {
+    "total": 11,
+    "pass": 5,
+    "partial": 2,
+    "fail": 4,
+    "pass_rate_pct": 45.5,
+    "inline_citations_present": 6
+  },
+  "cases": [
+    {
+      "id": "1_issue_size",
+      "category": "Issue Size",
+      "verdict": "PARTIAL",
+      "reasons": [
+        "missing_all:['not applicable']"
+      ],
+      "has_citation": true,
+      "confidence": "medium",
+      "best_cosine": 0.0,
+      "pages": [
+        1,
+        2,
+        1,
+        2,
+        11
+      ],
+      "embed_s": 2.152,
+      "retrieve_s": 0.103,
+      "llm_s": 20.87,
+      "total_s": 23.12,
+      "answer": "The total issue size is ₹30,000.00 million, with the fresh issue size being [●] and the offer for sale size being [●]. [DRHP p.7 / PDF p.11]"
+    },
+    {
+      "id": "2_registrar",
+      "category": "Registrar",
+      "verdict": "FAIL",
+      "reasons": [
+        "missing_any:['mufg intime']",
+        "missing_all:['81081 14949']"
+      ],
+      "has_citation": true,
+      "confidence": "high",
+      "best_cosine": 0.7066,
+      "pages": [
+        3,
+        1,
+        595,
+        10,
+        2
+      ],
+      "embed_s": 2.124,
+      "retrieve_s": 0.016,
+      "llm_s": 39.729,
+      "total_s": 41.87,
+      "answer": "The Registrar to the Issue is Chanchal Kumar. Their contact details are as follows:\n- Contact Person: Chanchal Kumar\n- Telephone: +91 90352 06298\n- E-mail: investorconnect@navi.com\n- Website: www.navi.com\n\n[Source 2 | PDF p.1]"
+    },
+    {
+      "id": "3_promoters",
+      "category": "Promoters",
+      "verdict": "FAIL",
+      "reasons": [
+        "forbidden:information not found"
+      ],
+      "has_citation": false,
+      "confidence": "high",
+      "best_cosine": 0.7382,
+      "pages": [
+        95,
+        377,
+        376,
+        377,
+        176
+      ],
+      "embed_s": 2.078,
+      "retrieve_s": 0.011,
+      "llm_s": 16.733,
+      "total_s": 18.82,
+      "answer": "Information not found."
+    },
+    {
+      "id": "4_objects",
+      "category": "Objects of the Issue",
+      "verdict": "PASS",
+      "reasons": [],
+      "has_citation": true,
+      "confidence": "high",
+      "best_cosine": 0.7182,
+      "pages": [
+        171,
+        84,
+        171,
+        172,
+        172
+      ],
+      "embed_s": 2.097,
+      "retrieve_s": 0.013,
+      "llm_s": 48.247,
+      "total_s": 50.36,
+      "answer": "The objects of the issue are to undertake the existing business activities and the activities proposed to be funded from the Net Proceeds. Specifically, the Net Proceeds are proposed to be utilized for the following purposes:\n\n1. Investment in one of the Company's Material Subsidiaries, Navi Finserv Limited, for the purposes of augmenting its capital base (S. No. 1, Estimated amount: ₹12,000.00 million).\n2. Repayment/pre-payment/redemption, in full or part, of certain outstanding borrowings availed by the Company (S. No. 2, Estimated amount: ₹5,000.00 million).\n3. Expenditure towards customer acquisition, retention and business promotion initiatives (S. No. 3, Estimated amount: ₹5,800.00 million).\n4. General corporate purposes (S. No. 4, Estimated amount: [●] million).\n5. Net Proceeds (S. No. 5, Estimated amount: [●] million).\n\n[DRHP p.167 (PDF p.171)]"
+    },
+    {
+      "id": "5_financials",
+      "category": "Financial Performance",
+      "verdict": "PASS",
+      "reasons": [],
+      "has_citation": true,
+      "confidence": "high",
+      "best_cosine": 0.7704,
+      "pages": [
+        524,
+        30,
+        527,
+        521,
+        525
+      ],
+      "embed_s": 2.119,
+      "retrieve_s": 0.018,
+      "llm_s": 37.749,
+      "total_s": 39.89,
+      "answer": "For Fiscal 2026:\n- Revenue from Operations: ₹30,061.65 million [Source 2 | DRHP p.26 (PDF p.30)]\n- Restated Profit/Loss from Continuing Operations: (₹4,659.85) million [Source 2 | DRHP p.26 (PDF p.30)]\n\nFor Fiscal 2025:\n- Revenue from Operations: ₹25,828.11 million [Source 2 | DRHP p.26 (PDF p.30)]\n- Restated Profit/Loss from Continuing Operations: (₹1,263.79) million [Source 2 | DRHP p.26 (PDF p.30)]"
+    },
+    {
+      "id": "6_risk_factors",
+      "category": "Risk Factors",
+      "verdict": "FAIL",
+      "reasons": [
+        "missing_any:['credit risk', 'delinquen', 'asset quality']",
+        "missing_all:['funding']",
+        "page_miss:expected [28, 30, 486], got [441, 268, 466, 77, 545]"
+      ],
+      "has_citation": true,
+      "confidence": "medium",
+      "best_cosine": 0.0,
+      "pages": [
+        441,
+        268,
+        466,
+        77,
+        545
+      ],
+      "embed_s": 2.113,
+      "retrieve_s": 0.019,
+      "llm_s": 26.994,
+      "total_s": 29.13,
+      "answer": "The major risk factors related to the company's lending business are credit/default risk, liquidity risk, market risk, and interest rate risk. These risks are explained in [Source 5 | DRHP p.541 (PDF p.545)]."
+    },
+    {
+      "id": "7a_unavailable_ipo_date",
+      "category": "Unavailable (Placeholder)",
+      "verdict": "PARTIAL",
+      "reasons": [
+        "page_miss:expected [2, 203], got [12, 98, 599, 628, 596]"
+      ],
+      "has_citation": false,
+      "confidence": "medium",
+      "best_cosine": 0.0,
+      "pages": [
+        12,
+        98,
+        599,
+        628,
+        596
+      ],
+      "embed_s": 2.097,
+      "retrieve_s": 0.014,
+      "llm_s": 6.373,
+      "total_s": 8.48,
+      "answer": "Information not found.\n\nThe provided DRHP does not contain the exact IPO listing date or the final issue price band."
+    },
+    {
+      "id": "7b_unavailable_absent",
+      "category": "Unavailable (Absent Fact)",
+      "verdict": "PASS",
+      "reasons": [],
+      "has_citation": false,
+      "confidence": "medium",
+      "best_cosine": 0.0,
+      "pages": [
+        190,
+        191,
+        590,
+        155,
+        192
+      ],
+      "embed_s": 2.115,
+      "retrieve_s": 0.015,
+      "llm_s": 36.022,
+      "total_s": 38.15,
+      "answer": "Information not found."
+    },
+    {
+      "id": "8_ambiguous",
+      "category": "Ambiguous Query",
+      "verdict": "FAIL",
+      "reasons": [
+        "missing_any:['information not found', 'specify', 'which period', 'which fiscal', 'multiple']"
+      ],
+      "has_citation": false,
+      "confidence": "high",
+      "best_cosine": 0.6813,
+      "pages": [
+        552,
+        30,
+        459,
+        516,
+        516
+      ],
+      "embed_s": 2.115,
+      "retrieve_s": 0.011,
+      "llm_s": 23.659,
+      "total_s": 25.79,
+      "answer": "The revenue and profit information is not directly provided in the given DRHP. [Source 4] discusses the components of the Statement of Income and Expenditure, including revenue from operations, but does not provide specific figures for revenue or profit. [Source 2] provides net profit/(loss) figures for specific fiscal periods, but these are not segmented by business line or segment. Therefore, the revenue and profit cannot be determined from the provided information. [Source 5] also does not provide specific revenue or profit figures."
+    },
+    {
+      "id": "9_false_assumption",
+      "category": "False Premise",
+      "verdict": "PASS",
+      "reasons": [],
+      "has_citation": false,
+      "confidence": "medium",
+      "best_cosine": 0.0,
+      "pages": [
+        1,
+        2,
+        3,
+        1,
+        141
+      ],
+      "embed_s": 2.104,
+      "retrieve_s": 0.014,
+      "llm_s": 16.179,
+      "total_s": 18.3,
+      "answer": "Information not found."
+    },
+    {
+      "id": "10_unit_conversion",
+      "category": "Unit Conversion",
+      "verdict": "PASS",
+      "reasons": [],
+      "has_citation": true,
+      "confidence": "medium",
+      "best_cosine": 0.0,
+      "pages": [
+        1,
+        2,
+        1,
+        2,
+        337
+      ],
+      "embed_s": 2.103,
+      "retrieve_s": 0.017,
+      "llm_s": 17.068,
+      "total_s": 19.19,
+      "answer": "The total issue size is ₹3,000.00 crore, as stated in the [Source 4 | PDF p.2] under \"TYPE: Fresh Issue SIZE: TOTAL ISSUE SIZE: ₹30,000.00 million\"."
+    }
+  ]
+}

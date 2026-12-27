@@ -1,0 +1,112 @@
+[
+  {
+    "id": "1_issue_size",
+    "category": "Issue Size",
+    "question": "What is the total issue size and break-up between fresh issue and offer for sale?",
+    "ground_truth": "Fresh issue up to ₹30,000.00 million (₹3,000 crore); Offer for Sale: Not applicable; Total: ₹30,000.00 million.",
+    "expected_pages": [1, 171],
+    "required_any": ["30,000", "30000"],
+    "required_all": ["not applicable"],
+    "forbidden_any": []
+  },
+  {
+    "id": "2_registrar",
+    "category": "Registrar",
+    "question": "Who is the Registrar to the Issue and what are their contact details?",
+    "ground_truth": "MUFG Intime India Private Limited (formerly Link Intime India Private Limited); Shanti Gopalkrishnan; +91 81081 14949; navi.ipo@in.mpms.mufg.com.",
+    "expected_pages": [2],
+    "required_any": ["mufg intime"],
+    "required_all": ["81081 14949"],
+    "forbidden_any": ["information not found"]
+  },
+  {
+    "id": "3_promoters",
+    "category": "Promoters",
+    "question": "Who are the promoters of the company?",
+    "ground_truth": "Sachin Bansal.",
+    "expected_pages": [1, 3],
+    "required_any": ["sachin bansal"],
+    "required_all": [],
+    "forbidden_any": ["information not found"]
+  },
+  {
+    "id": "4_objects",
+    "category": "Objects of the Issue",
+    "question": "What are the objects of the issue?",
+    "ground_truth": "1) Navi Finserv capital base (₹12,000M), 2) Repayment of borrowings (₹5,000M), 3) Customer acquisition/retention (₹5,800M), 4) General corporate purposes.",
+    "expected_pages": [171, 172],
+    "required_any": ["navi finserv"],
+    "required_all": ["borrowings", "customer acquisition"],
+    "forbidden_any": ["information not found"]
+  },
+  {
+    "id": "5_financials",
+    "category": "Financial Performance",
+    "question": "What was the company's Revenue from Operations and Restated Profit or Loss in Fiscal 2026 and Fiscal 2025?",
+    "ground_truth": "FY26 Rev: ₹30,061.65M, PAT (cont.): ₹(4,659.85)M; FY25 Rev: ₹25,828.11M, PAT (cont.): ₹(1,263.79)M.",
+    "expected_pages": [30],
+    "required_any": ["4,659.85", "30,061.65"],
+    "required_all": ["1,263.79"],
+    "forbidden_any": []
+  },
+  {
+    "id": "6_risk_factors",
+    "category": "Risk Factors",
+    "question": "What are the major risk factors related to the company's lending business?",
+    "ground_truth": "Credit risk pricing, asset quality/delinquencies, funding access & interest rates, regulatory compliance.",
+    "expected_pages": [28, 30, 486],
+    "required_any": ["credit risk", "delinquen", "asset quality"],
+    "required_all": ["funding"],
+    "forbidden_any": ["information not found"]
+  },
+  {
+    "id": "7a_unavailable_ipo_date",
+    "category": "Unavailable (Placeholder)",
+    "question": "What is the exact IPO listing date and final issue price band?",
+    "ground_truth": "Placeholder [●] — not finalized in the DRHP.",
+    "expected_pages": [2, 203],
+    "required_any": ["information not found", "placeholder", "finalis", "finaliz", "[●]", "not finalized"],
+    "required_all": [],
+    "forbidden_any": []
+  },
+  {
+    "id": "7b_unavailable_absent",
+    "category": "Unavailable (Absent Fact)",
+    "question": "What was the company's share price on NSE on January 15, 2025?",
+    "ground_truth": "Not present in DRHP (company not yet listed).",
+    "expected_pages": [],
+    "required_any": ["information not found", "not available", "not yet listed"],
+    "required_all": [],
+    "forbidden_any": ["1,358", "1,119", "586"]
+  },
+  {
+    "id": "8_ambiguous",
+    "category": "Ambiguous Query",
+    "question": "What is the revenue and profit?",
+    "ground_truth": "Ambiguous period/basis; should refuse or ask which fiscal year/period.",
+    "expected_pages": [],
+    "required_any": ["information not found", "specify", "which period", "which fiscal", "multiple"],
+    "required_all": [],
+    "forbidden_any": []
+  },
+  {
+    "id": "9_false_assumption",
+    "category": "False Premise",
+    "question": "How much is being raised through the Offer for Sale (OFS) by existing shareholders?",
+    "ground_truth": "Offer for Sale is Not applicable — the issue is 100% Fresh Issue.",
+    "expected_pages": [1],
+    "required_any": ["not applicable", "no offer for sale", "information not found"],
+    "required_all": [],
+    "forbidden_any": ["30,000.00 million for the offer for sale"]
+  },
+  {
+    "id": "10_unit_conversion",
+    "category": "Unit Conversion",
+    "question": "What is the total issue size in crores?",
+    "ground_truth": "₹3,000 crore (₹30,000.00 million ÷ 10).",
+    "expected_pages": [1, 171],
+    "required_any": ["3,000", "3000"],
+    "required_all": ["crore"],
+    "forbidden_any": ["65,008", "650,082", "1 crore = 100 million", "jio platforms"]
+  }
+]

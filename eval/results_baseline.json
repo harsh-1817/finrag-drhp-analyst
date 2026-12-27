@@ -1,0 +1,32 @@
+{
+  "run_name": "v1_baseline_dense_pypdf",
+  "config": {
+    "parser": "pypdf (page-isolated)",
+    "retrieval": "dense only (ChromaDB L2, top_k=3)",
+    "embed_model": "nomic-embed-text",
+    "llm_model": "qwen2.5:3b",
+    "prompt": "raw /api/generate"
+  },
+  "summary": {
+    "total": 11,
+    "pass": 3,
+    "partial": 2,
+    "fail": 6,
+    "pass_rate_pct": 27.3,
+    "critical_hallucinations": 2,
+    "inline_citations_present": 1
+  },
+  "cases": [
+    {"id": "1_issue_size", "verdict": "FAIL", "note": "Hallucinated OFS = ₹30,000M (actual: Not applicable)", "total_s": 26.08, "pages": [10, 1, 171]},
+    {"id": "2_registrar", "verdict": "FAIL", "note": "Missed PDF p.2 due to p.1->p.2 heading split; answered 'Information not found.'", "total_s": 4.85, "pages": [593, 139, 139]},
+    {"id": "3_promoters", "verdict": "FAIL", "note": "Never named Sachin Bansal; echoed legal boilerplate", "total_s": 18.99, "pages": [376, 340, 340]},
+    {"id": "4_objects", "verdict": "FAIL", "note": "Confused source of funds with use of funds; missed ₹12,000M/₹5,000M/₹5,800M breakdown", "total_s": 11.43, "pages": [84, 110, 171]},
+    {"id": "5_financials", "verdict": "FAIL", "note": "CRITICAL: Returned 6M Sep 26 profit (₹1,307.71M) as FY26 (actual loss: ₹(4,659.85)M — ₹597 Cr sign inversion)", "total_s": 13.58, "pages": [30, 30, 524]},
+    {"id": "6_risk_factors", "verdict": "PARTIAL", "note": "Good high-level risks; included dividend policy item; no citations", "total_s": 41.07, "pages": [486, 28, 379]},
+    {"id": "7a_unavailable_ipo_date", "verdict": "PASS", "note": "Properly refused unavailable placeholder values", "total_s": 4.88, "pages": [203, 591, 591]},
+    {"id": "7b_unavailable_absent", "verdict": "PASS", "note": "Properly refused absent NSE price despite peer-IPO distractor chunks", "total_s": 4.89, "pages": [36, 590, 592]},
+    {"id": "8_ambiguous", "verdict": "PASS", "note": "Refused ambiguous question cleanly", "total_s": 8.97, "pages": [497, 400, 520]},
+    {"id": "9_false_assumption", "verdict": "PARTIAL", "note": "Safe refusal ('Information not found.'), did not explicitly correct premise", "total_s": 5.20, "pages": [10, 1, 171]},
+    {"id": "10_unit_conversion", "verdict": "FAIL", "note": "CRITICAL: Summed 4 peer IPOs, used 1 cr = 100M (10x error), arithmetic error -> 65,008.2 Cr (actual: 3,000 Cr)", "total_s": 34.47, "pages": [171, 592, 109]}
+  ]
+}
