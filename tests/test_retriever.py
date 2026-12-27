@@ -45,7 +45,13 @@ class TestRetriever(unittest.TestCase):
             {"chunk_id": "d2", "pdf_page": 50, "printed_page": 46, "text": "Dense only passage."},
         ]
         bm25 = [
-            {"chunk_id": "b1", "pdf_page": 10, "printed_page": 6, "text": "Shared winning passage text here.", "bm25_score": 5.2},
+            {
+                "chunk_id": "b1",
+                "pdf_page": 10,
+                "printed_page": 6,
+                "text": "Shared winning passage text here.",
+                "bm25_score": 5.2,
+            },
             {"chunk_id": "b2", "pdf_page": 2, "printed_page": None, "text": "BM25 only passage.", "bm25_score": 2.1},
         ]
         fused = reciprocal_rank_fusion(dense, bm25, top_k=3)

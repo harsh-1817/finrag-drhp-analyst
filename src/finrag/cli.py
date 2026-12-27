@@ -128,7 +128,10 @@ def cmd_retrieve(settings: Settings, args: argparse.Namespace) -> int:
     conf, best_cos = retriever.assess_confidence(chunks)
     print(f"\nConfidence: {conf.upper()} (best cosine={best_cos:.4f}) | Returned {len(chunks)} chunks")
     for i, ch in enumerate(chunks, start=1):
-        print(f"\n--- Result {i} | {ch.page_label} | RRF={ch.rrf_score:.4f} | dense={ch.dense_cosine} | bm25={ch.bm25_score} ---")
+        print(
+            f"\n--- Result {i} | {ch.page_label} | RRF={ch.rrf_score:.4f} | "
+            f"dense={ch.dense_cosine} | bm25={ch.bm25_score} ---"
+        )
         print(ch.text[:500])
     return 0
 

@@ -130,7 +130,10 @@ def main() -> int:
     out_path = ROOT / "eval" / "results_v2.json"
     out_path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Saved {out_path}")
-    print(f"Summary: PASS={counts['PASS']} | PARTIAL={counts['PARTIAL']} | FAIL={counts['FAIL']} | Citations={citations}/{len(cases)}")
+    print(
+        f"Summary: PASS={counts['PASS']} | PARTIAL={counts['PARTIAL']} | "
+        f"FAIL={counts['FAIL']} | Citations={citations}/{len(cases)}"
+    )
     return 0
 
 

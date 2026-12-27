@@ -41,9 +41,15 @@ def extract_deal_snapshot(records: list[ChunkRecord], *, page_offset: int | None
         company = re.sub(r"^.*?(?:100%\s*)?Book Built Issue\s+", "", company, flags=re.IGNORECASE).strip()
     cin = _find_first(r"CORPORATE IDENTITY NUMBER\s*:\s*([A-Z0-9]{21})", cover_plain)
     drhp_date = _find_first(r"Dated\s+([0-9]{1,2},?\s+[A-Za-z]+\s+[0-9]{4})", cover_plain)
-    promoter = _find_first(r"PROMOTER\s*:\s*([A-Z][A-Z\s.&]+?)(?=\s+DETAILS|\s+OFFER|\s+TOTAL|\s+\||\s+INITIAL)", cover_plain)
+    promoter = _find_first(
+        r"PROMOTER\s*:\s*([A-Z][A-Z\s.&]+?)(?=\s+DETAILS|\s+OFFER|\s+TOTAL|\s+\||\s+INITIAL)",
+        cover_plain,
+    )
 
-    fresh_m_str = _find_first(r"Fresh\s+issue.{0,120}?aggregating\s+up\s+to\s+₹\s*([0-9,]+\.[0-9]{2})\s*million", cover_plain)
+    fresh_m_str = _find_first(
+        r"Fresh\s+issue.{0,120}?aggregating\s+up\s+to\s+₹\s*([0-9,]+\.[0-9]{2})\s*million",
+        cover_plain,
+    )
     fresh_m = float(fresh_m_str.replace(",", "")) if fresh_m_str else None
     pre_ipo_str = _find_first(
         r"aggregating\s+up\s+to\s+₹\s*([0-9,]+\.[0-9]{2})\s*million\s+prior\s+to\s+filing",
@@ -53,12 +59,14 @@ def extract_deal_snapshot(records: list[ChunkRecord], *, page_offset: int | None
     ofs_na = bool(re.search(r"OFFER\s+FOR\s+SALE.{0,450}?Not\s+applicable", cover_plain, re.IGNORECASE))
 
     registrar = _find_first(
-        r"REGISTRAR TO THE ISSUE.{0,220}?(MUFG Intime[^|]+?\)|Link Intime[^|]+?\)|KFin Technologies[^|]+?\)|Bigshare[^|]+?\)|Cameo[^|]+?\))",
+        r"REGISTRAR TO THE ISSUE.{0,220}?"
+        r"(MUFG Intime[^|]+?\)|Link Intime[^|]+?\)|KFin Technologies[^|]+?\)|Bigshare[^|]+?\)|Cameo[^|]+?\))",
         cover_plain,
     )
     if not registrar:
         registrar = _find_first(
-            r"((?:MUFG Intime|Link Intime|KFin Technologies|Bigshare Services|Cameo Corporate)[^|]{0,80}(?:Limited|Pvt\.? Ltd\.?))",
+            r"((?:MUFG Intime|Link Intime|KFin Technologies|Bigshare Services|Cameo Corporate)"
+            r"[^|]{0,80}(?:Limited|Pvt\.? Ltd\.?))",
             cover_plain,
         )
 
@@ -164,10 +172,20 @@ def save_snapshot(snapshot: dict, json_path: Path, csv_path: Path | None = None)
             ("fresh_issue_inr_million", snapshot["fresh_issue_inr_million"], snapshot["sources"]["cover"]),
             ("fresh_issue_inr_crore", snapshot["fresh_issue_inr_crore"], snapshot["sources"]["cover"]),
             ("offer_for_sale", snapshot["offer_for_sale"], snapshot["sources"]["cover"]),
-            ("pre_ipo_placement_option_inr_crore", snapshot["pre_ipo_placement_option_inr_crore"], snapshot["sources"]["cover"]),
+            (
+                "pre_ipo_placement_option_inr_crore",
+                snapshot["pre_ipo_placement_option_inr_crore"],
+                snapshot["sources"]["cover"],
+            ),
         ]
         for obj in snapshot.get("objects_of_issue", []):
-            rows.append((f"object_{obj['object_number']}_{obj['description'][:40]}", f"{obj['amount_inr_crore']} Cr", obj["source_page"]))
+            rows.append(
+                (
+                    f"object_{obj['object_number']}_{obj['description'][:40]}",
+                    f"{obj['amount_inr_crore']} Cr",
+                    obj["source_page"],
+                )
+            )
         for fin in snapshot.get("restated_profit_loss_summary", []):
             rows.append((f"restated_pat_{fin['period']}", f"{fin['restated_pat_inr_crore']} Cr", fin["source_page"]))
 

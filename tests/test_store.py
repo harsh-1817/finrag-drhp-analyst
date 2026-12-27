@@ -25,7 +25,10 @@ class TestVectorStore(unittest.TestCase):
                 ChunkRecord("docA-p0001-c000-1111", "docA", "a.pdf", 1, None, 0, "hello world"),
                 ChunkRecord("docA-p0002-c000-2222", "docA", "a.pdf", 2, None, 0, "stale page"),
             ]
-            stats1 = store.index_chunks(recs_v1, lambda texts: [[1.0, 0.0] if "hello" in t else [0.0, 1.0] for t in texts])
+            stats1 = store.index_chunks(
+                recs_v1,
+                lambda texts: [[1.0, 0.0] if "hello" in t else [0.0, 1.0] for t in texts],
+            )
             self.assertEqual(stats1["total_in_collection"], 2)
 
             recs_v2 = [

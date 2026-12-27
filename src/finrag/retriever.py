@@ -278,10 +278,19 @@ class HybridRetriever:
                     # Bonus for structured tables and canonical DRHP headings
                     bonus = 2.0 if rec.has_table else 0.0
                     low = rec.text.lower()
-                    if any(k in low for k in ("details of issue", "registrar to the issue", "promoter:", "utilisation of net proceeds", "fresh issue", "offer for sale")):
+                    heading_keys = (
+                        "details of issue",
+                        "registrar to the issue",
+                        "promoter:",
+                        "utilisation of net proceeds",
+                        "fresh issue",
+                        "offer for sale",
+                    )
+                    if any(k in low for k in heading_keys):
                         bonus += 2.5
                     # Bonus for chunk immediately following a heading-only chunk (handles table headers split from rows)
-                    if idx > 0 and any(k in recs[idx - 1].text.lower() for k in ("registrar to the issue", "utilisation of net proceeds")):
+                    prev_low = recs[idx - 1].text.lower() if idx > 0 else ""
+                    if idx > 0 and any(k in prev_low for k in ("registrar to the issue", "utilisation of net proceeds")):
                         bonus += 3.0
                     total_score = overlap + bonus
                     if total_score > 0:
@@ -323,7 +332,11 @@ class HybridRetriever:
             return []
         q_low = question.lower()
         # Check cover pages (1-3) for factual IPO header queries
-        if re.search(r"\b(registrar|promoter|issue size|fresh issue|offer for sale|ofs|cin|registered office|lead manager|brlm)\b", q_low):
+        header_pattern = (
+            r"\b(registrar|promoter|issue size|fresh issue|offer for sale"
+            r"|ofs|cin|registered office|lead manager|brlm)\b"
+        )
+        if re.search(header_pattern, q_low):
             cover_hits = [pg for pg in (1, 2, 3) if pg in self._by_page]
             # Confirm page 1 looks like a DRHP / prospectus cover
             p1_text = " ".join(r.text.lower() for r in self._by_page.get(1, []))
