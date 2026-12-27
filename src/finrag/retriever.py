@@ -290,7 +290,8 @@ class HybridRetriever:
                         bonus += 2.5
                     # Bonus for chunk immediately following a heading-only chunk (handles table headers split from rows)
                     prev_low = recs[idx - 1].text.lower() if idx > 0 else ""
-                    if idx > 0 and any(k in prev_low for k in ("registrar to the issue", "utilisation of net proceeds")):
+                    follow_keys = ("registrar to the issue", "utilisation of net proceeds")
+                    if idx > 0 and any(k in prev_low for k in follow_keys):
                         bonus += 3.0
                     total_score = overlap + bonus
                     if total_score > 0:
